@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a4e4ff">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ポメダービーのTwitchチャット用コマンド。登録、投票、倍率や結果の確認に使える入力例をコピーできます。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ポメダービー｜コマンド早見表</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202644;--teal:#096960;--yellow:#ffcf38;--nav:3.5rem;color:var(--ink);font:100%/1.55 "Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif;background:#f2f7f5;line-break:strict;overflow-wrap:anywhere;scroll-padding-top:calc(var(--nav) + .8rem)}
+body,h1,h2,p,ul{margin:0}
+header{position:relative;background:radial-gradient(ellipse 94px 25px at 7% 72%,#fffdf4 98%,transparent),radial-gradient(ellipse 47px 38px at 4% 69%,#fffdf4 98%,transparent),radial-gradient(ellipse 80px 21px at 93% 41%,#ffffffbc 98%,transparent),radial-gradient(ellipse 43px 36px at 96% 39%,#ffffffbc 98%,transparent),linear-gradient(#91dbff,#e1f8ff);padding:1rem .5rem 1.18rem}
+header:after{content:"";position:absolute;inset:auto 0 0;height:6px;background:repeating-linear-gradient(90deg,#fff8dc 0 14px,#81cd71 14px 28px);border-block:4px solid #81cd71}
+.brand{display:flex;align-items:center;justify-content:center;gap:.55rem}
+.brand svg{width:clamp(4.6rem,22vw,6rem);flex:none;transform:rotate(-6deg)}
+.brand p{color:white;font-weight:1000;font-size:clamp(1.42rem,6.5vw,1.9rem);line-height:1.25;letter-spacing:-.045em;paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink);text-shadow:0 .12em var(--ink);transform:skewX(-6deg)}
+.brand b{color:#ffdb45}
+h1{font-size:clamp(1.2rem,5.65vw,1.66rem);letter-spacing:.01em;margin-top:.2rem}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);box-shadow:0 3px 6px #17274321}
+nav div,main,footer,.intro{max-width:43rem;margin:auto}
+nav div{display:flex;padding:.32rem .38rem;gap:.2rem}
+nav a{flex:1;display:grid;place-content:center;text-align:center;min-height:44px;border-radius:.65rem;font-weight:800;color:white;text-decoration:none;font-size:clamp(.875rem,4vw,1.03rem)}
+nav a[aria-current]{color:var(--ink);background:var(--yellow);box-shadow:inset 0 -3px #ed961d}
+a:focus-visible,button:focus-visible{outline:3px solid #008fe6;outline-offset:2px}
+main,footer,.intro{padding-inline:clamp(.6rem,3.5vw,1.2rem)}
+.intro{padding-block:1rem;font-size:.95rem;text-align:center;text-wrap:pretty}
+.intro strong{display:block;text-wrap:balance;font-size:1rem;margin-bottom:.2rem}
+section{--tint:#daf7ef;--fg:var(--teal);border:2px solid var(--ink);box-shadow:0 4px var(--ink);background:white;border-radius:1.05rem;margin-bottom:1.32rem;overflow:hidden}
+#vote{--tint:#fff2c4;--fg:#7a4000}
+#odds{--tint:#deefff;--fg:#184e83}
+#result{--tint:#ffe4e7;--fg:#8b2d48}
+#more{--tint:#eeeaff;--fg:#55438b}
+.heading{background:var(--tint);padding:.8rem .94rem;border-bottom:1px solid #24325225}
+h2{display:flex;align-items:center;gap:.5rem;font-size:1.16rem;line-height:1.4;color:var(--fg)}
+h2 svg{flex:none;width:1.4rem;height:1.4rem}
+.heading p{text-wrap:balance;font-size:.925rem;margin-top:.36rem}
+.heading b{white-space:nowrap}
+ul{list-style:none;padding:0 .94rem}
+li{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.75rem 0}
+li+li{border-top:1px solid #dce3e6}
+li div{min-width:0}
+code{font:800 1.13rem/1.4 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;white-space:pre-wrap;user-select:all;-webkit-user-select:all;cursor:text;letter-spacing:.015em}
+li p{text-wrap:balance;font-size:.94rem;color:#43506a;margin-top:.18rem}
+button{display:none;align-items:center;justify-content:center;gap:.26rem;flex:none;width:5.4rem;min-height:44px;border:1.5px solid #14685f;border-radius:.65rem;background:#e1faf3;color:#09574f;line-height:1.3;font-family:inherit;font-weight:700;font-size:.88rem;padding:.38rem .14rem;box-shadow:0 2px #14685f;cursor:pointer;touch-action:manipulation}
+.ready button{display:flex}
+button svg{width:1.1rem;height:1.1rem;flex:none}
+button:active{transform:translateY(2px);box-shadow:none}
+button.done{color:white;background:var(--teal)}
+@media(hover:hover){button:hover:not(.done){background:#bcf3e5}nav a:hover:not([aria-current]){background:#374262}}
+@media(max-width:359px){ul{padding:0 .65rem}.heading{padding:.75rem .65rem}code{font-size:1.04rem}button{width:4.9rem;font-size:.82rem}li p{font-size:.9rem}}
+@media(max-width:290px),(max-width:18em){li{align-items:start;flex-direction:column}nav div{gap:0}.brand svg{width:3.1rem}}
+footer{padding-block:.4rem calc(1.8rem + env(safe-area-inset-bottom));text-align:center;font-size:.93rem}
+footer a{display:inline-block;color:#0a655b;font-weight:bold;text-underline-offset:.2em;padding:.7rem}
+#notice{position:fixed;z-index:3;bottom:calc(1rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;border-radius:.75rem;background:var(--ink);color:white;box-shadow:0 3px 10px #11234236;padding:.65rem 1rem;text-align:center;pointer-events:none;font-size:.93rem}
+#notice:empty{display:none}
+</style>
+</head>
+<body id="top">
+<header><div class="brand">
+<svg aria-hidden="true" viewBox="0 0 86 84" stroke="#4a2a20" stroke-width="3.5">
+    <path fill="#ffce72" d="M13 31Q8 5 16 8L31 17Q38 11 46 16L59 17Q75 2 75 17L73 30Q81 34 78 39Q87 47 79 49Q86 59 76 57Q77 67 67 65Q61 74 53 70Q47 77 38 71Q28 75 23 67Q15 70 13 61Q4 62 8 54Q0 50 8 45Q3 39 13 31Z"/>
+    <path fill="#ff9381" stroke="none" d="M16 15L25 22 16 27ZM70 15L61 22 70 27Z"/>
+    <path fill="#fff5de" stroke="none" d="M13 49Q23 38 34 44Q44 34 53 44Q65 38 74 49Q69 68 55 65Q46 73 35 66Q18 67 13 49Z"/>
+    <g stroke="none" fill="#301e20">
+     <circle cx="30" cy="39" r="5.4"/><circle cx="57" cy="39" r="5.4"/>
+     <circle cx="31.5" cy="37" r="1.7" fill="white"/><circle cx="58.5" cy="37" r="1.7" fill="white"/>
+    </g>
+    <ellipse cx="21" cy="48" rx="6" ry="3.6" fill="#ff998e" stroke="none"/><ellipse cx="66" cy="48" rx="6" ry="3.6" fill="#ff998e" stroke="none"/>
+    <path d="M39 45Q43 43 48 45Q45 52 39 45Z" fill="#301e20"/>
+    <path d="M37 52Q43 48 50 52Q45 67 37 52Z" fill="#ff7e84" stroke-width="2.8"/>
+    <g transform="rotate(-10 42 15)" stroke="#212644" stroke-width="3">
+     <path d="M24 20Q25 4 41 4Q57 4 59 20Z" fill="#348fee"/>
+     <path d="M22 20Q43 14 61 19Q63 24 54 24Q38 20 26 24Q20 24 22 20Z" fill="#2b66be"/>
+     <circle cx="42" cy="12" r="4" fill="#ffdc47" stroke="none"/>
+    </g>
+    <g fill="#fff1d2">
+     <path d="M18 67Q22 57 32 64Q42 71 32 78Q17 83 18 67Z"/>
+     <path d="M54 66Q64 56 70 67Q74 81 58 78Q49 75 54 66Z"/>
+    </g>
+    <path d="M24 77L24 73M31 77L31 73M60 77L60 73M66 77L66 73" stroke-width="2.2" stroke="#bf8054"/>
+   </svg>
+<div><p>ポメ<b>ダービー</b></p><h1>コマンド早見表</h1></div>
+</div></header>
+<nav aria-label="コマンドの種類"><div>
+<a href="#entry" aria-current="location">登録</a><a href="#vote">投票</a><a href="#odds">倍率</a><a href="#result">結果</a><a href="#more">その他</a>
+</div></nav>
+<div class="intro"><strong>コピーしてTwitchのチャットに貼ろう！</strong>名前や数字は送る前に変えられます。</div>
+<main>
+<section id="entry">
+<div class="heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v-7l6 3a9 9 0 0 1 4 0l6-3v7c5 9-3 10-8 10S-1 20 4 11ZM8 13v.4m8-.4v.4M11 16h2"/></svg>ポメの登録・出走</h2><p>新しいポメは1人1レース1匹まで。<br>出走・取消は「!一覧」の<b>図鑑番号</b>で。</p></div>
+<ul>
+<li><div><code>!登録</code><p>名前はおまかせで登録</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!登録 ぽめ</code><p>好きな名前で登録（9文字以内）</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!一覧</code><p>自分のポメの図鑑番号を確認</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!出走 4</code><p>図鑑4番のポメをレースに出す</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!出走確認</code><p>自分のポメの出走番号・待ち順</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!出走取消 4</code><p>図鑑4番のポメの出走を取り消す</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+</ul>
+</section>
+<section id="vote">
+<div class="heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM8 12l3 3 5-6"/></svg>投票</h2><p>ポメの登録は不要です。投票受付中に<b>金額 → 出走番号</b>の順で入力します。<br>下の例はどれも投票時に10G引かれます。<br><strong>1人1レース1点まで。変更・取消はできません。</strong></p></div>
+<ul>
+<li><div><code>!単勝 10 1</code><p>1番が1着</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!2連単 10 1-3</code><p>1番が1着、3番が2着</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!2連複 10 1-3</code><p>1番と3番が1・2着（順不同）</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!3連単 10 1-2-3</code><p>1着から順に1番、2番、3番</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!3連複 10 1-2-3</code><p>1番・2番・3番が上位3匹（順不同）</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!ワイド 10 1-3</code><p>1番と3番がどちらも3着以内</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+</ul>
+</section>
+<section id="odds">
+<div class="heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 15l5-6 3 3 6-7m-5 0h5v5"/></svg>倍率の確認</h2><p>投票受付中のみ。番号の間はスペースを入れます。倍率の確認にゴールドはかかりません。</p></div>
+<ul>
+<li><div><code>!倍率 1</code><p>1番の単勝</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!倍率 1 3</code><p>1番と3番の2連単・2連複・ワイド</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!倍率 1 2 3</code><p>1番・2番・3番の3連単・3連複</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+</ul>
+</section>
+<section id="result">
+<div class="heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v6a6 6 0 1 1-12 0ZM6 6H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4m-5 1h10"/></svg>投票内容・結果の確認</h2></div>
+<ul>
+<li><div><code>!投票確認</code><p>自分の投票の受付状況と内容</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!結果</code><p>直近の投票結果と収支を確認</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+</ul>
+</section>
+<section id="more">
+<div class="heading"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z"/></svg>その他</h2></div>
+<ul>
+<li><div><code>!ライバル</code><p>ライバルとの対戦成績を確認</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!称号</code><p>自分の称号と連続的中記録を確認</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+<li><div><code>!ポメ主 1</code><p>今回の出走番号1番のポメ主を確認</p></div><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>コピー</button></li>
+</ul>
+</section>
+</main>
+<footer><a href="#top">先頭に戻る ↑</a><br><a href="../privacy/">プライバシーポリシー</a></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+<script>
+const nav=document.querySelector('nav')
+const links=[...nav.querySelectorAll('a')]
+const sections=links.map(link=>document.querySelector(link.hash))
+function markSection(){
+  const atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2
+  const top=nav.offsetHeight+24
+  let index=0
+  sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=top)index=i})
+  if(atEnd){
+    const target=links.findIndex(link=>link.hash===location.hash)
+    index=target>=index ? target : sections.length-1
+  }
+  links.forEach((link,i)=>{
+    if(i===index)link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
+  })
+}
+new ResizeObserver(()=>{
+  document.documentElement.style.setProperty('--nav',nav.offsetHeight+'px')
+  markSection()
+}).observe(nav)
+window.addEventListener('scroll',markSection,{passive:true})
+window.addEventListener('hashchange',markSection)
+const notice=document.getElementById('notice')
+let reset
+document.querySelectorAll('li button').forEach(button=>{
+  const code=button.closest('li').querySelector('code')
+  const label=button.innerHTML
+  button.setAttribute('aria-label',code.textContent+' をコピー')
+  button.addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText(code.textContent)
+      button.classList.add('done')
+      button.textContent='コピー済み'
+      notice.textContent=code.textContent+' をコピーしました'
+    }catch{
+      const range=document.createRange()
+      range.selectNodeContents(code)
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      notice.textContent='入力例を長押ししてコピーしてください'
+    }
+    clearTimeout(reset)
+    reset=setTimeout(()=>{notice.textContent=''},1800)
+    clearTimeout(button.restore)
+    button.restore=setTimeout(()=>{
+      button.innerHTML=label
+      button.classList.remove('done')
+    },1800)
+  })
+})
+document.body.classList.add('ready')
+</script>
+</body>
+</html>
